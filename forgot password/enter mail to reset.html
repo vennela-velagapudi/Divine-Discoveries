@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Signup</title>
+<style>
+    /* Add your CSS styles for the signup page here */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #5f5a5a;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center; /* Center horizontally */
+        align-items: center; /* Center vertically */
+        min-height: 100vh;
+    }
+
+    .container {
+        background-color: #f9d6b7;
+        border-radius: 8px;
+        padding: 30px; /* Reduced padding */
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+    }
+    
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    
+    input[type="email"],
+    input[type="password"],
+    input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 5px;
+        box-sizing: border-box;
+    }
+    
+    input[type="submit"] {
+        background-color: #4CAF50; /* Changed to match the previous color scheme */
+        color: white; /* Text color */
+        cursor: pointer;
+        font-size: 18px; /* Increased font size */
+        width: auto; /* Reduced width */
+        margin-left: auto; /* Align to center */
+        margin-right: auto; /* Align to center */
+        display: block; /* Make it a block element */
+    }
+    
+    input[type="submit"]:hover {
+        background-color: #45a049; /* Hover color */
+    }
+
+    #footer {
+        background-color: #5f5a5a;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        width: 100%;
+        position: fixed; /* Fixed position at the bottom */
+        bottom: 0; /* Stick it to the bottom */
+    }
+
+    #footer hr {
+        border-top: 1px solid #fff; /* Add horizontal line above the footer */
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Enter your registered mail</h2>
+    <form id="signupForm" method="post">
+        <input type="email" name="email" placeholder="Enter your email" required>
+        <input type="submit" value="Submit">
+    </form>
+</div>
+
+<!-- Footer -->
+<div id="footer">
+    <hr> <!-- Horizontal line above the footer -->
+    <p>Copyright © 2024 Divine Discoveries - All Rights Reserved.</p>
+</div>
+
+<script>
+    document.getElementById("signupForm").addEventListener("submit", function(event) {
+        event.preventDefault(); // Prevent form submission
+        var nextPage = getNextPage(); // Get the next page dynamically
+        window.location.href = nextPage; // Redirect to the next page
+    });
+
+    function getNextPage() {
+        // Insert logic here to determine the next page dynamically
+        return "forgot password\otp for passwrod reset.html"; // Placeholder link
+    }
+</script>
+</body>
+</html>

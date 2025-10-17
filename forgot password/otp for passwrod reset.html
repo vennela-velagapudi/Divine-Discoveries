@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OTP Verification</title>
+<style>
+    /* Add your CSS styles for the OTP verification page here */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #5f5a5a;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center; /* Center horizontally */
+        align-items: center; /* Center vertically */
+        min-height: 100vh;
+        flex-direction: column; /* Align children vertically */
+    }
+    
+    .container {
+        background-color: #f9d6b7;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        max-width: 400px;
+        text-align: center; /* Align content to center */
+        margin-top: 40px; /* Move container a bit above the vertical center */
+        margin-bottom: 20px; /* Add space between container and note */
+    }
+    
+    h2 {
+        text-align: center;
+        color: #333;
+    }
+    
+    input[type="text"] {
+        width: 35px; /* Set width for all input boxes */
+        padding: 12px;
+        margin: 10px 5px; /* Adjusted margin */
+        border: none;
+        border-radius: 5px;
+        box-sizing: border-box;
+        text-align: center; /* Center text */
+    }
+    
+    input[type="text"]:first-child {
+        width: 35px; /* Adjusted width for the first box */
+        background-color: #f2f2f2; /* Light grey color */
+        cursor: default; /* Disable cursor */
+    }
+
+    #verifyBtn {
+        padding: 12px 20px; /* Adjusted padding */
+        margin: 20px auto 10px; /* Center the button below the input boxes */
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        display: block; /* Ensure it takes full width of its container */
+        width: 80%; /* Set width to 80% of its container */
+        font-size: 16px; /* Increase font size */
+    }
+
+    #verifyBtn:hover {
+        background-color: #45a049;
+    }
+
+    #footer {
+        background-color: #5f5a5a;
+        color: #fff;
+        text-align: center;
+        padding: 10px 0;
+        width: 100%;
+        position: fixed; /* Fixed position at the bottom */
+        bottom: 0; /* Stick it to the bottom */
+    }
+
+    #footer hr {
+        border-top: 1px solid #fff; /* Add horizontal line above the footer */
+        margin: 10px 0;
+    }
+
+    .note {
+        text-align: center;
+        margin-top: 20px; /* Move the note a bit lower */
+        color: #ffffff; /* Change text color */
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>Enter OTP</h2>
+    <form id="otpForm" method="post" action="forgot password\reset otp verified.html" onsubmit="return validateForm()">
+        <input type="text" name="box1" maxlength="1" value="D" readonly autocomplete="off">
+        <span>-</span>
+        <input type="text" name="box2" maxlength="1" id="box1" oninput="validateInput(this)" autocomplete="off">
+        <input type="text" name="box3" maxlength="1" id="box2" oninput="validateInput(this)" autocomplete="off">
+        <input type="text" name="box4" maxlength="1" id="box3" oninput="validateInput(this)" autocomplete="off">
+        <input type="text" name="box5" maxlength="1" id="box4" oninput="validateInput(this)" autocomplete="off">
+        <input type="text" name="box6" maxlength="1" id="box5" oninput="validateInput(this)" autocomplete="off">
+        <input type="submit" id="verifyBtn" value="Verify">
+    </form>
+</div>
+
+<!-- Note for users -->
+<div class="note">
+    <p><br>An OTP has been sent to the registered mail.<br>The OTP is of the form D-12345.<br>Enter the five numerics that follow.</p>
+</div>
+
+<!-- Footer -->
+<div id="footer">
+    <hr> <!-- Horizontal line above the footer -->
+    <p>Copyright © 2024 Divine Discoveries - All Rights Reserved.</p>
+</div>
+
+<script>
+    // JavaScript code for moving cursor to the next box
+    var boxes = document.querySelectorAll('input[type="text"]');
+    for (var i = 0; i < boxes.length - 1; i++) {
+        boxes[i].addEventListener('input', function() {
+            var maxLength = parseInt(this.getAttribute('maxlength'));
+            var currentLength = this.value.length;
+            if (currentLength >= maxLength) {
+                var nextIndex = Array.prototype.indexOf.call(boxes, this) + 1;
+                if (nextIndex < boxes.length) {
+                    boxes[nextIndex].focus();
+                }
+            }
+        });
+    }
+
+    // JavaScript function to validate input
+    function validateInput(input) {
+        var value = input.value;
+        if (!/^\d*$/.test(value)) { // Change the regular expression to check for numerics only
+            input.value = '';
+            alert("OTP contains numerics only."); // Change the alert message
+        }
+    }
+
+    // JavaScript code for form validation
+    function validateForm() {
+        var inputs = document.querySelectorAll('input[type="text"]');
+        for (var i = 1; i < inputs.length; i++) { // Start from index 1 to skip the first box
+            if (!/^\d$/.test(inputs[i].value)) { // Update the condition to check for non-numeric characters
+                alert("Please enter a valid OTP."); // Update the alert message
+                return false;
+            }
+        }
+        return true;
+    }
+</script>
+</body>
+</html>
